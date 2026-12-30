@@ -9,7 +9,7 @@
 const utils = require('@iobroker/adapter-core');
 const { RaopReceiver } = require('./lib/receiver');
 const { Channel, StreamServer } = require('./lib/streamer');
-const { Announcer, ErrorDigest } = require('./lib/mdns');
+const { Announcer, ErrorDigest, hostIdentity, mdnsHost } = require('./lib/mdns');
 const { macFor } = require('./lib/raop-crypto');
 const { NAMES } = require('./lib/names');
 const { helpAnswer } = require('./lib/help');
@@ -225,6 +225,10 @@ class AirplayReceiver extends utils.Adapter {
             this.log.error(`Cannot open the HTTP port ${this.config.port}: ${e.message}`);
             return;
         }
+        const uuid = String((await this.getForeignObjectAsync('system.meta.uuid'))?.native?.uuid || '');
+        if (this.http !== http) {
+            return; // stopped while it was starting
+        }
         const mdnsErrors = new ErrorDigest({
             warn: text => this.log.warn(text),
             info: text => this.log.info(text),
@@ -232,7 +236,9 @@ class AirplayReceiver extends utils.Adapter {
             clearTimeout: timer => this.timers.clearTimeout(timer),
         });
         this.mdnsErrors = mdnsErrors;
-        this.announcer = new Announcer(e => mdnsErrors.report(`mDNS: ${e.message}`));
+        const host = mdnsHost(hostIdentity(uuid, this.namespace));
+        this.log.debug(`mDNS host name: ${host}`);
+        this.announcer = new Announcer(host, e => mdnsErrors.report(`mDNS: ${e.message}`));
 
         for (const cfg of receivers) {
             if (this.http !== http) {

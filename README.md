@@ -242,14 +242,15 @@ affected.
 
 ## Troubleshooting
 
-| Symptom                               | Cause and remedy                                                                                      |
-| ------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| The speaker does not show up          | iPhone and ioBroker in different networks or VLANs; a firewall blocks UDP 5353 (mDNS)                 |
-| It shows up, but nothing plays        | Look at the log: does the adapter write the URL? Can the player reach port 8095 of the ioBroker host? |
-| The iPhone connects and drops at once | A firewall blocks the RTSP port or UDP; set a fixed RTSP port and open it together with UDP           |
-| Wrong address in the stream URL       | Set _Address of this host for the player_                                                             |
-| The player refuses the stream         | Choose another _Stream_ (MP3 44.1 kHz stereo is the most compatible)                                  |
-| Dropouts                              | Weak Wi-Fi of the player; raise _Wait for a lost packet_                                              |
+| Symptom                               | Cause and remedy                                                                                       |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| The speaker does not show up          | iPhone and ioBroker in different networks or VLANs; a firewall blocks UDP 5353 (mDNS)                  |
+| It shows up, but nothing plays        | Look at the log: does the adapter write the URL? Can the player reach port 8095 of the ioBroker host?  |
+| The iPhone connects and drops at once | A firewall blocks the RTSP port or UDP; set a fixed RTSP port and open it together with UDP            |
+| Wrong address in the stream URL       | Set _Address of this host for the player_                                                              |
+| The player refuses the stream         | Choose another _Stream_ (MP3 44.1 kHz stereo is the most compatible)                                   |
+| The HTTP port is in use               | Music Assistant on the same host needs port 8095 too: set another _HTTP port of the stream_, e.g. 8100 |
+| Dropouts                              | Weak Wi-Fi of the player; raise _Wait for a lost packet_                                               |
 
 ## Provenance
 
@@ -265,6 +266,13 @@ same author under the MIT license. AirPlay is a trademark of Apple Inc.; this ad
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+
+### 0.3.2 (2026-12-30)
+
+- (sadam6752-tech) Several ioBroker hosts with the same host name: every instance announces its own mDNS host name, so a
+  sender (e.g. Music Assistant) no longer connects to the wrong machine
+- (sadam6752-tech) Addresses of Docker and other internal bridges are no longer announced
+- (sadam6752-tech) Dependencies updated
 
 ### 0.3.1 (2026-12-10)
 
@@ -297,13 +305,6 @@ same author under the MIT license. AirPlay is a trademark of Apple Inc.; this ad
   in the tab Devices; the receivers of this adapter are left out
 - (sadam6752-tech) A web stream for an output is fetched by the adapter and handed to ffmpeg through a pipe (the static
   ffmpeg crashed on some Linux hosts when it opened a URL itself); a live stream that breaks off is fetched again
-
-### 0.1.7 (2026-12-09)
-
-- (sadam6752-tech) Tab Devices: players are taken into the speaker table with one click; "Find players" has a
-  checkbox per player, and a speaker of the automatic search has "Take the found speakers into the speaker table"
-- (sadam6752-tech) A satellite without a display (e.g. an Echo Dot) no longer warns at every start: a preset title
-  state that does not exist is switched off, and the settings explain `-` in the title state
 
 ## License
 

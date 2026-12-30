@@ -1,8 +1,21 @@
 {
     "common": {
         "name": "airplay-receiver",
-        "version": "0.3.1",
+        "version": "0.3.2",
         "news": {
+            "0.3.2": {
+                "en": "Several ioBroker hosts with the same host name: every instance announces its own mDNS host name, so senders such as Music Assistant reach the right machine; addresses of Docker bridges are no longer announced",
+                "de": "Mehrere ioBroker-Hosts mit gleichem Hostnamen: Jede Instanz meldet ihren eigenen mDNS-Hostnamen, sodass Sender wie Music Assistant den richtigen Rechner erreichen; Adressen von Docker-Bridges werden nicht mehr gemeldet",
+                "ru": "Несколько хостов ioBroker с одинаковым именем: каждый экземпляр объявляет собственное имя mDNS, поэтому отправители, например Music Assistant, попадают на нужную машину; адреса мостов Docker больше не объявляются",
+                "pt": "Vários hosts ioBroker com o mesmo nome: cada instância anuncia o seu próprio nome mDNS, por isso emissores como o Music Assistant chegam à máquina certa; os endereços das bridges Docker já não são anunciados",
+                "nl": "Meerdere ioBroker-hosts met dezelfde hostnaam: elke instantie meldt haar eigen mDNS-hostnaam, zodat zenders zoals Music Assistant de juiste machine bereiken; adressen van Docker-bridges worden niet meer gemeld",
+                "fr": "Plusieurs hôtes ioBroker du même nom : chaque instance annonce son propre nom d'hôte mDNS, les émetteurs comme Music Assistant atteignent donc la bonne machine ; les adresses des ponts Docker ne sont plus annoncées",
+                "it": "Più host ioBroker con lo stesso nome: ogni istanza annuncia il proprio nome host mDNS, così i mittenti come Music Assistant raggiungono la macchina giusta; gli indirizzi dei bridge Docker non vengono più annunciati",
+                "es": "Varios hosts ioBroker con el mismo nombre: cada instancia anuncia su propio nombre mDNS, así los emisores como Music Assistant llegan a la máquina correcta; las direcciones de los puentes de Docker ya no se anuncian",
+                "pl": "Kilka hostów ioBroker o tej samej nazwie: każda instancja ogłasza własną nazwę hosta mDNS, więc nadawcy tacy jak Music Assistant trafiają do właściwego komputera; adresy mostków Dockera nie są już ogłaszane",
+                "uk": "Кілька хостів ioBroker з однаковим іменем: кожен екземпляр оголошує власне ім'я mDNS, тому відправники, як-от Music Assistant, потрапляють на потрібну машину; адреси мостів Docker більше не оголошуються",
+                "zh-cn": "多台 ioBroker 主机同名时：每个实例公布自己的 mDNS 主机名，Music Assistant 等发送端可连接到正确的机器；不再公布 Docker 网桥的地址"
+            },
             "0.3.1": {
                 "en": "Same URL in sync: writing the URL again to an output whose speaker dropped out of the stream connects it at once",
                 "de": "Gleiche URL synchron: Wird die URL erneut in einen Ausgang geschrieben, dessen Lautsprecher aus dem Stream gefallen ist, verbindet er sich sofort wieder",
@@ -80,19 +93,6 @@
                 "pl": "Nowa zakładka Urządzenia: karta dla każdego głośnika z odtwarzaniem lub bezczynnością, nadawcą i formatem dźwięku, odtwarzaczem z głośnością i kończeniem sesji AirPlay; Znajdź odtwarzacze pokazuje jeszcze nieskonfigurowane odtwarzacze; o brakującym stanie odtwarzacza ostrzega jeden raz; odpowiada na help dla agentów AI",
                 "uk": "Нова вкладка «Пристрої»: картка для кожної колонки — грає чи очікує, відправник і формат звуку, плеєр з гучністю та завершення сеансу AirPlay; «Знайти плеєри» показує ще не налаштовані плеєри; про відсутній стан плеєра попередження один раз; відповідає на help для ШІ-агентів",
                 "zh-cn": "新增“设备”选项卡：每个扬声器一张卡片，显示播放或空闲、发送设备及音频格式、播放器及其音量，并可结束 AirPlay 会话；“查找播放器”列出尚未配置的播放器；缺失的播放器状态只警告一次；为 AI 代理响应 help"
-            },
-            "0.1.5": {
-                "en": "A network outage writes one mDNS warning instead of one per packet; the repeats are counted, and one info line says when mDNS works again",
-                "de": "Ein Netzwerkausfall schreibt eine mDNS-Warnung statt einer pro Paket; die Wiederholungen werden gezählt, und eine Info-Zeile meldet, wann mDNS wieder funktioniert",
-                "ru": "При обрыве сети пишется одно предупреждение mDNS вместо одного на каждый пакет; повторы считаются, а одна строка info сообщает, когда mDNS снова работает",
-                "pt": "Uma falha de rede escreve um aviso mDNS em vez de um por pacote; as repetições são contadas e uma linha info indica quando o mDNS volta a funcionar",
-                "nl": "Een netwerkstoring schrijft één mDNS-waarschuwing in plaats van één per pakket; herhalingen worden geteld en één info-regel meldt wanneer mDNS weer werkt",
-                "fr": "Une panne réseau écrit un seul avertissement mDNS au lieu d'un par paquet ; les répétitions sont comptées et une ligne info indique quand mDNS fonctionne à nouveau",
-                "it": "Un'interruzione di rete scrive un solo avviso mDNS invece di uno per pacchetto; le ripetizioni vengono contate e una riga info indica quando mDNS funziona di nuovo",
-                "es": "Un corte de red escribe un solo aviso mDNS en lugar de uno por paquete; las repeticiones se cuentan y una línea info indica cuándo mDNS vuelve a funcionar",
-                "pl": "Awaria sieci zapisuje jedno ostrzeżenie mDNS zamiast jednego na pakiet; powtórzenia są liczone, a jedna linia info informuje, kiedy mDNS znów działa",
-                "uk": "При обриві мережі пишеться одне попередження mDNS замість одного на кожен пакет; повтори рахуються, а один рядок info повідомляє, коли mDNS знову працює",
-                "zh-cn": "网络中断时只写一条 mDNS 警告，而不是每个数据包一条；重复错误会被计数，mDNS 恢复后写一条 info 日志"
             }
         },
         "titleLang": {

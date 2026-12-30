@@ -2,6 +2,13 @@
 
 The README keeps the changelog of the last five versions; older entries move here.
 
+### 0.1.7 (2026-12-09)
+
+- (sadam6752-tech) Tab Devices: players are taken into the speaker table with one click; "Find players" has a
+  checkbox per player, and a speaker of the automatic search has "Take the found speakers into the speaker table"
+- (sadam6752-tech) A satellite without a display (e.g. an Echo Dot) no longer warns at every start: a preset title
+  state that does not exist is switched off, and the settings explain `-` in the title state
+
 ### 0.1.6 (2026-11-25)
 
 - (sadam6752-tech) Answers the message `help` (`common.supportedMessages.help`): AI agents such as ioBroker.pi-agent

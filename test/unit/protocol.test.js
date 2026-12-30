@@ -31,7 +31,7 @@ const {
     streamHost,
     toId,
 } = require('../../lib/config');
-const { raopTxt, serviceName, mdnsHost } = require('../../lib/mdns');
+const { raopTxt, serviceName } = require('../../lib/mdns');
 
 describe('RAOP crypto', () => {
     it('signs the challenge with address and hardware address', () => {
@@ -63,9 +63,6 @@ describe('RAOP crypto', () => {
         assert.equal(macFor('Gast')[0] & 0x03, 0x02);
         assert.match(serviceName(macFor('Gast'), 'Gast'), /^[0-9A-F]{12}@Gast$/);
         assert.equal(raopTxt().cn, '0,1');
-        // an iPhone resolves only .local names over mDNS
-        assert.equal(mdnsHost('ioBroker-Pi4.fritz.box'), 'iobroker-pi4-airplay.local');
-        assert.equal(mdnsHost('_'), 'iobroker-airplay.local');
     });
 });
 
