@@ -306,6 +306,8 @@ same author under the MIT license. AirPlay is a trademark of Apple Inc.; this ad
 - (sadam6752-tech) A web stream for an output is fetched by the adapter and handed to ffmpeg through a pipe (the static
   ffmpeg crashed on some Linux hosts when it opened a URL itself); a live stream that breaks off is fetched again
 
+Older changes are listed in [CHANGELOG_OLD.md](CHANGELOG_OLD.md).
+
 ## License
 
 MIT License
